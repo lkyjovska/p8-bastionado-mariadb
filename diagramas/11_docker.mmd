@@ -1,0 +1,11 @@
+flowchart TB
+    Y["docker-compose.yaml<br/>la receta"] -- "docker compose up -d" --> M
+    C["conf/99-bastionado.cnf<br/>mismo bastionado que leia"] -- "solo lectura (:ro)" --> M
+    I["initdb/01-usuarios.sql<br/>crea frodo"] -- ":ro" --> M
+    SS["ssl/<br/>certificados de devops"] -- ":ro" --> M
+    S["secrets/ (600)<br/>contraseña root aleatoria"] -- "/run/secrets/..." --> M
+    M["CONTENEDOR mariadb-devops · mariadb:11.8<br/>root solo localhost · mem_limit · cpus · pids_limit<br/>no-new-privileges · healthcheck cada 30 s"]
+    M <--> VOL[("volumen mariadb_data<br/>/var/lib/mysql · LOS DATOS")]
+    M -- "publicado solo en 10.10.10.30:3307<br/>red red-mariadb (br-mariadb)" --> OUT(["DBeaver / clientes"])
+    classDef ct fill:#e3eefc,stroke:#1f5fa8
+    class M ct

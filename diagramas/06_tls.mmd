@@ -1,0 +1,7 @@
+flowchart TB
+    CAK["ca-key.pem · sello de la CA<br/>guardado en Windows (P8_CA)"] -- "crea" --> CAC["ca-cert.pem<br/>certificado público de la CA"]
+    CAK -- "firma" --> SC["server-cert.pem · DNI de leia<br/>SAN: 10.10.10.10 · 127.0.0.1 · leia · localhost"]
+    SK["server-key.pem<br/>clave privada de leia · 640 root:mysql"] --> SRV
+    SC --> SRV["MariaDB en leia<br/>require_secure_transport = ON<br/>tls_version = TLSv1.2,TLSv1.3"]
+    CAC -- "copiado con scp" --> CLI["DBeaver en Windows<br/>serverSslCert = ca-cert.pem<br/>sslMode = verify-full"]
+    CLI <== "TLS 1.3 · TLS_AES_256_GCM_SHA384" ==> SRV

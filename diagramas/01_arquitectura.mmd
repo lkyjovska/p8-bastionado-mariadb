@@ -1,0 +1,28 @@
+flowchart TB
+    subgraph WIN["PC Windows · 10.10.10.1"]
+        direction LR
+        DBV["DBeaver<br/>frodo · TLS verify-full"]
+        PS["PowerShell<br/>ssh · scp"]
+        CA["P8_CA<br/>claves de las CA"]
+    end
+    subgraph LEIA["leia · 10.10.10.10:3307 · NATIVA"]
+        direction TB
+        L1["99-bastionado.cnf"]
+        L2[("dbCibertools")]
+        L3["backup.py<br/>timer 03:00"]
+    end
+    subgraph DEV["devops · 10.10.10.30:3307 · DOCKER"]
+        direction TB
+        D1["docker-compose.yaml"]
+        D2[("dbCibertools")]
+        D3["backup.py 03:30<br/>Duplicati 04:00"]
+    end
+    subgraph SAU["sauron · VPS OVH (Varsovia)"]
+        direction LR
+        S1["buzón copias_leia<br/>solo SFTP · chroot"]
+        S2["buzón copias_devops<br/>solo SFTP · chroot"]
+    end
+    WIN -- "SSH 22 · MariaDB 3307 con TLS 1.3" --> LEIA
+    WIN -- "SSH 22 · MariaDB 3307 con TLS 1.3" --> DEV
+    L3 -- "SFTP · copia cifrada GPG" --> S1
+    D3 -- "SFTP · copia cifrada GPG" --> S2

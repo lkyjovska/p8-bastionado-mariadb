@@ -1,0 +1,70 @@
+site_name: P8 · Bastionado de MariaDB
+site_description: Instalación, bastionado y puesta en producción segura de MariaDB 11.8 (nativa y Docker)
+site_author: Lenka Kyjovska
+site_url: https://lkyjovska.github.io/p8-bastionado-mariadb/
+repo_url: https://github.com/lkyjovska/p8-bastionado-mariadb
+repo_name: lkyjovska/p8-bastionado-mariadb
+edit_uri: ""
+
+theme:
+  name: material
+  language: es
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle: { icon: material/weather-night, name: Modo oscuro }
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle: { icon: material/weather-sunny, name: Modo claro }
+  icon:
+    logo: material/database-lock
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Inicio: index.md
+  - El entorno: entorno.md
+  - Los 13 puntos:
+      - 1 y 2 · Teoría: 01-02-teoria.md
+      - 3 · dbCibertools: 03-dbcibertools.md
+      - 4 · Instalación nativa: 04-instalacion-nativa.md
+      - 5 y 6 · Docker: 05-06-docker.md
+      - 7 · Clientes: 07-clientes.md
+      - 8 · Parametrización: 08-parametrizacion.md
+      - 9 · TLS: 09-tls.md
+      - 10 · Seguridad y auditoría: 10-seguridad.md
+      - 11 · Optimización: 11-optimizacion.md
+      - 12 · Triggers y Python: 12-triggers-python.md
+      - 13 · Copias de seguridad: 13-copias.md
+  - Chuletas:
+      - Dónde está cada fichero: ficheros.md
+      - Cómo consultar la base: consultas.md
+      - Equivalencias PostgreSQL: equivalencias.md
+      - Preguntas frecuentes: preguntas.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/lkyjovska

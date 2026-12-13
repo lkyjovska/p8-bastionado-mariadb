@@ -1,0 +1,19 @@
+flowchart TB
+    A(["Cliente conecta a 10.10.10.10:3307"]) --> B["1 · ¿Escucha en esa IP y puerto?<br/>bind_address · port"]
+    B -- sí --> C["2 · ¿Esta IP lleva 10 fallos?<br/>max_connect_errors"]
+    C -- no --> D["3 · ¿Existe la cuenta 'usuario'@'IP'?<br/>(equivale a pg_hba.conf)"]
+    D -- sí --> E["4 · ¿La conexión va cifrada?<br/>require_secure_transport"]
+    E -- sí --> F["5 · ¿Contraseña correcta?<br/>plugin ed25519"]
+    F -- sí --> G["6 · ¿Hay plazas libres?<br/>max_connections · max_user_connections"]
+    G -- sí --> H(["DENTRO con su rol por defecto:<br/>solo ve lo que permiten sus GRANT"])
+    H --> I["Si se queda quieta, se cierra sola<br/>wait_timeout · idle_transaction_timeout"]
+    B -- no --> X1["Sin respuesta"]
+    C -- sí --> X2["IP bloqueada"]
+    D -- no --> X3["ERROR 1130<br/>no pide ni la contraseña"]
+    E -- no --> X4["Rechazada: conexión insegura"]
+    F -- no --> X5["ERROR 1045<br/>queda en server_audit.log"]
+    G -- no --> X6["Too many connections"]
+    classDef mal fill:#fde2e2,stroke:#c0392b,color:#7b1d1d
+    classDef bien fill:#dff3e4,stroke:#2e7d32,color:#1b4d20
+    class X1,X2,X3,X4,X5,X6 mal
+    class H bien

@@ -1,0 +1,19 @@
+flowchart TB
+    U(["aragorn hace INSERT / UPDATE / DELETE"]) --> B
+    subgraph B["Triggers BEFORE · porteros"]
+        direction LR
+        B1["trg_herr_bi<br/>el nombre debe empezar por su letra"]
+        B2["trg_herr_bu<br/>la letra (PK) no se cambia"]
+        B3["trg_inf_bi<br/>propietario = quien conecta<br/>valida el email"]
+    end
+    B -- "si algo falla" --> X["SIGNAL SQLSTATE '45000'<br/>cambio RECHAZADO"]
+    B -- "todo correcto" --> T[("Tabla modificada")]
+    T --> A
+    subgraph A["Triggers AFTER · notarios"]
+        direction LR
+        A1["trg_herr_au<br/>guarda antes y después en JSON"]
+        A2["trg_herr_ad<br/>guarda la fila borrada"]
+    end
+    A --> L[("auditoria_cambios<br/>los usuarios no pueden borrarla")]
+    classDef mal fill:#fde2e2,stroke:#c0392b
+    class X mal

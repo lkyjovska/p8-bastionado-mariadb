@@ -1,0 +1,14 @@
+flowchart TB
+    subgraph TOT["TOTAL: todo, cada vez"]
+        direction LR
+        T1["Lunes<br/>TODO"] --> T2["Martes<br/>TODO"] --> T3["Miércoles<br/>TODO"]
+    end
+    subgraph INC["INCREMENTAL: lo cambiado desde la ÚLTIMA copia"]
+        direction LR
+        I1["Lunes<br/>TODO"] --> I2["Martes<br/>cambios desde el lunes"] --> I3["Miércoles<br/>cambios desde el martes"]
+    end
+    subgraph DIF["DIFERENCIAL: lo cambiado desde la última TOTAL"]
+        direction LR
+        D1["Lunes<br/>TODO"] --> D2["Martes<br/>cambios desde el lunes"] --> D3["Miércoles<br/>cambios desde el LUNES"]
+    end
+    TOT ~~~ INC ~~~ DIF

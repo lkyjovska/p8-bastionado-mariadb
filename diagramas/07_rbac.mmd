@@ -1,0 +1,14 @@
+flowchart LR
+    LEG["legolas<br/>caduca 90 d · 2 sesiones"] --> RO
+    FRO["frodo@10.10.10.1<br/>caduca 180 d · 3 sesiones"] --> RO
+    ARA["aragorn<br/>caduca 90 d · 3 sesiones"] --> RW
+    GAN["gandalf<br/>caduca 30 d · 2 sesiones"] --> AD
+    RO["app_readonly<br/>SELECT en herramientas,<br/>categorias y vista pública"]
+    RW["app_readwrite<br/>= readonly<br/>+ INSERT / UPDATE / DELETE<br/>+ SELECT, INSERT en informes"]
+    AD["app_admin<br/>= readwrite<br/>+ ALL sobre dbCibertools.*"]
+    RO --> VP["v_informes_publicos<br/>sin email ni hash"]
+    RO -. "frodo y sam" .-> VM["v_mis_informes<br/>solo SUS filas (simula RLS)"]
+    classDef rol fill:#e3eefc,stroke:#1f5fa8
+    classDef vis fill:#fff4d6,stroke:#b7860b
+    class RO,RW,AD rol
+    class VP,VM vis

@@ -1,0 +1,6 @@
+site/
+*.key
+*-key.pem
+.my*.cnf
+secrets/
+.env

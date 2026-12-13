@@ -1,0 +1,6 @@
+flowchart LR
+    F["99-bastionado.cnf"] --> P8["Punto 8 · Red y límites<br/>bind_address · port=3307<br/>skip_name_resolve<br/>max_connections=60<br/>max_user_connections=20<br/>max_connect_errors=10<br/>timeouts"]
+    F --> P8b["Punto 8 · Autenticación<br/>plugin_load_add = auth_ed25519"]
+    F --> P9["Punto 9 · TLS<br/>ssl_ca · ssl_cert · ssl_key<br/>require_secure_transport=ON<br/>tls_version=TLSv1.2,TLSv1.3"]
+    F --> P10["Punto 10 · Auditoría<br/>log_error · log_warnings=4<br/>server_audit=FORCE_PLUS_PERMANENT<br/>events=CONNECT,QUERY_DDL,QUERY_DCL,TABLE"]
+    F --> P11["Punto 11 · Memoria<br/>innodb_buffer_pool_size=1G<br/>innodb_log_buffer_size=32M<br/>sort / join_buffer_size=2M"]

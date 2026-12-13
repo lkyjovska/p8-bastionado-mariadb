@@ -1,0 +1,21 @@
+flowchart LR
+    subgraph BK1["backup.py · 1 a 4"]
+        direction TB
+        T(["systemd timer<br/>leia 03:00 · devops 03:30"]) --> P0["1 · Comprobaciones<br/>herramientas y .my_backup.cnf en 600"]
+        P0 --> P1["2 · mariadb-dump (copiador)<br/>| pigz (todos los núcleos)"]
+        P1 --> P2["3 · pigz -t<br/>¿está bien el .gz?"]
+        P2 --> P3["4 · gpg con llave PÚBLICA<br/>shred de la copia sin cifrar"]
+    end
+    subgraph BK2["backup.py · 5 a 7"]
+        direction TB
+        P4["5 · Huella SHA-256"] --> P5["6 · SFTP al buzón de sauron<br/>comprueba el tamaño"]
+        P5 --> P6["7 · Retención: borra lo de<br/>más de 7 días · backup.log"]
+    end
+    subgraph RS["restaura.py"]
+        direction TB
+        R1["Baja la copia de sauron"] --> R2["Comprueba la SHA-256"]
+        R2 --> R3["Descifra con la llave privada<br/>(frase de paso)"]
+        R3 --> R4["Restaura en dbCibertools_restaurada<br/>producción: --sustituir + 'SI'"]
+    end
+    P3 --> P4
+    P6 -.-> R1

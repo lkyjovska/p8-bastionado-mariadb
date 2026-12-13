@@ -1,0 +1,12 @@
+flowchart TB
+    INT(("Internet"))
+    WIFI["Wi-Fi de casa o del aula<br/>(cambia: DHCP)"]
+    subgraph VM["leia"]
+        E33["ens33 · VMnet1 puente<br/>IP por DHCP<br/>solo para apt / actualizaciones"]
+        E37["ens37 · VMnet2 solo host<br/>10.10.10.10/24 fija<br/>SSH · MariaDB · DBeaver"]
+        DB[("MariaDB<br/>bind_address = 127.0.0.1,10.10.10.10<br/>port = 3307")]
+    end
+    HOST["PC Windows · 10.10.10.1"]
+    INT --- WIFI --- E33
+    HOST --- E37 --- DB
+    E33 -. "NUNCA escucha aquí" .- DB
